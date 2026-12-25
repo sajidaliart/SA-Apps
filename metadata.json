@@ -1,0 +1,6 @@
+{
+  "name": "AppVault",
+  "description": "Discover, explore, and download trusted Android apps, Windows software, macOS tools, Linux packages, and games from verified official external sources.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

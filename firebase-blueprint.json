@@ -1,0 +1,271 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Marker document granting verified administrator access to AppVault.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated AppVault user profile with owner/admin-only PII isolation.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Dynamic software and application category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 400 },
+        "icon": { "type": "string", "maxLength": 60 },
+        "platform": { "type": "string", "enum": ["android", "windows", "macos", "linux", "games", "all"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "description", "icon", "platform", "createdAt", "updatedAt"]
+    },
+    "AppListing": {
+      "title": "AppListing",
+      "description": "Published or draft software, app, or game listing in AppVault.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "shortDescription": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "fullDescription": { "type": "string", "maxLength": 12000 },
+        "iconUrl": { "type": "string", "maxLength": 1000 },
+        "developerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "developerWebsite": { "type": "string", "maxLength": 1000 },
+        "platform": { "type": "string", "enum": ["android", "windows", "macos", "linux"] },
+        "appType": { "type": "string", "enum": ["app", "software", "game"] },
+        "licenseType": { "type": "string", "enum": ["free", "open_source", "freemium", "paid", "free_trial"] },
+        "priceLabel": { "type": "string", "maxLength": 60 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "categorySlug": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "tags": { "type": "array" },
+        "features": { "type": "array" },
+        "whatsNew": { "type": "string", "maxLength": 3000 },
+        "latestVersion": { "type": "string", "maxLength": 60 },
+        "fileSize": { "type": "string", "maxLength": 60 },
+        "requirements": { "type": "string", "maxLength": 160 },
+        "releaseDate": { "type": "string", "maxLength": 40 },
+        "featured": { "type": "boolean" },
+        "trending": { "type": "boolean" },
+        "verified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "verifiedDownloads": { "type": "string", "maxLength": 40 },
+        "ratingSum": { "type": "number" },
+        "ratingCount": { "type": "number" },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "slug",
+        "shortDescription",
+        "fullDescription",
+        "iconUrl",
+        "developerName",
+        "platform",
+        "appType",
+        "licenseType",
+        "categoryId",
+        "categoryName",
+        "categorySlug",
+        "tags",
+        "features",
+        "featured",
+        "trending",
+        "verified",
+        "status",
+        "ratingSum",
+        "ratingCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppVersion": {
+      "title": "AppVersion",
+      "description": "Version release record under an app listing.",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "versionName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "releaseDate": { "type": "string", "maxLength": 40 },
+        "fileSize": { "type": "string", "maxLength": 60 },
+        "requirements": { "type": "string", "maxLength": 200 },
+        "changelog": { "type": "string", "maxLength": 3000 },
+        "isLatest": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appId", "versionName", "releaseDate", "isLatest", "createdAt", "updatedAt"]
+    },
+    "DownloadLink": {
+      "title": "DownloadLink",
+      "description": "Verified HTTPS external download source or mirror for an app.",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "versionId": { "type": "string", "maxLength": 128 },
+        "versionName": { "type": "string", "maxLength": 60 },
+        "platform": { "type": "string", "enum": ["android", "windows", "macos", "linux", "web"] },
+        "sourceName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "sourceUrl": { "type": "string", "minLength": 10, "maxLength": 1000, "pattern": "^https://[^\\s]+$" },
+        "mirrorType": { "type": "string", "enum": ["official", "store", "mirror"] },
+        "isActive": { "type": "boolean" },
+        "isOfficial": { "type": "boolean" },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "appId",
+        "platform",
+        "sourceName",
+        "sourceUrl",
+        "mirrorType",
+        "isActive",
+        "isOfficial",
+        "isDefault",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppScreenshot": {
+      "title": "AppScreenshot",
+      "description": "Screenshot gallery image for an app listing.",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "imageUrl": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "altText": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appId", "imageUrl", "altText", "displayOrder", "createdAt"]
+    },
+    "AppReview": {
+      "title": "AppReview",
+      "description": "Verified user review and rating for an application.",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 4, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appId", "userId", "authorName", "rating", "comment", "createdAt", "updatedAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "User-saved favorite application reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "appId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "appName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "appSlug": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "appType": { "type": "string", "enum": ["app", "software", "game"] },
+        "platform": { "type": "string", "enum": ["android", "windows", "macos", "linux"] },
+        "iconUrl": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "appId", "appName", "appSlug", "appType", "platform", "createdAt"]
+    },
+    "DownloadEvent": {
+      "title": "DownloadEvent",
+      "description": "Append-only external download click event.",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "appName": { "type": "string", "maxLength": 120 },
+        "versionId": { "type": "string", "maxLength": 128 },
+        "sourceId": { "type": "string", "maxLength": 128 },
+        "sourceName": { "type": "string", "maxLength": 120 },
+        "platform": { "type": "string", "enum": ["android", "windows", "macos", "linux", "web"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appId", "appName", "sourceId", "sourceName", "platform", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Broken link, copyright/DMCA, malware, or general report submitted by visitors.",
+      "type": "object",
+      "properties": {
+        "appId": { "type": "string", "maxLength": 128 },
+        "appName": { "type": "string", "maxLength": 120 },
+        "reportType": { "type": "string", "enum": ["broken_link", "copyright", "malware", "other"] },
+        "message": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "email": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["open", "resolved", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reportType", "message", "status", "createdAt", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global site configuration including Google AdSense placement toggles.",
+      "type": "object",
+      "properties": {
+        "adsEnabled": { "type": "boolean" },
+        "homepageBannerEnabled": { "type": "boolean" },
+        "detailSidebarAdEnabled": { "type": "boolean" },
+        "listingFeedAdEnabled": { "type": "boolean" },
+        "searchAdEnabled": { "type": "boolean" },
+        "adsenseClientId": { "type": "string", "maxLength": 100 },
+        "adSlotBanner": { "type": "string", "maxLength": 80 },
+        "adSlotSidebar": { "type": "string", "maxLength": 80 },
+        "adSlotFeed": { "type": "string", "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "adsEnabled",
+        "homepageBannerEnabled",
+        "detailSidebarAdEnabled",
+        "listingFeedAdEnabled",
+        "searchAdEnabled",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": "AdminRecord", "description": "Administrator marker records." },
+    "/users/{userId}": { "schema": "UserProfile", "description": "Private user profiles (owner/admin read only)." },
+    "/categories/{categoryId}": { "schema": "Category", "description": "Public software and app categories." },
+    "/apps/{appId}": { "schema": "AppListing", "description": "Software, mobile app, and game listings." },
+    "/apps/{appId}/versions/{versionId}": { "schema": "AppVersion", "description": "Version history for an app." },
+    "/apps/{appId}/download_links/{linkId}": { "schema": "DownloadLink", "description": "Verified HTTPS external download links." },
+    "/apps/{appId}/screenshots/{screenshotId}": { "schema": "AppScreenshot", "description": "Ordered screenshots for an app." },
+    "/apps/{appId}/reviews/{reviewId}": { "schema": "AppReview", "description": "User reviews and ratings." },
+    "/favorites/{favoriteId}": { "schema": "Favorite", "description": "User saved favorites ({uid}_{appId})." },
+    "/download_events/{eventId}": { "schema": "DownloadEvent", "description": "Append-only download click events." },
+    "/reports/{reportId}": { "schema": "Report", "description": "Broken link, DMCA, and safety reports." },
+    "/settings/{settingId}": { "schema": "SiteSettings", "description": "Public site configuration at /settings/site." }
+  }
+}
